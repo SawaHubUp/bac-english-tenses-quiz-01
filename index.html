@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السبر الأول: الأزمنة والكلمات المفتاحية</title>
+  <style>
+    :root {
+      --pink: #db2777;
+      --pink-2: #ec4899;
+      --purple: #7e22ce;
+      --purple-2: #a855f7;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --yellow: #a16207;
+      --yellow-bg: #fefce8;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--slate);
+      background: var(--bg);
+    }
+
+    button, input { font-family: inherit; }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+      padding-bottom: 98px;
+    }
+
+    .welcome-screen {
+      justify-content: center;
+      background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 55%, #f8fafc 100%);
+      padding-bottom: 18px;
+    }
+
+    .summary-screen {
+      background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: 30px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .welcome-card {
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .icon-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 38px;
+      background: #fce7f3;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      color: #be185d;
+      font-size: 25px;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: #7e22ce;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .text {
+      color: #475569;
+      font-size: 17px;
+      line-height: 1.9;
+      margin-bottom: 14px;
+    }
+
+    .note-box {
+      text-align: right;
+      background: #faf5ff;
+      border: 1px solid #eadcff;
+      border-radius: 18px;
+      padding: 14px;
+      color: #475569;
+      line-height: 1.8;
+      margin: 20px 0 24px;
+    }
+
+    .main-btn {
+      border: 0;
+      width: 100%;
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: white;
+      background: linear-gradient(90deg, var(--pink-2), var(--purple-2));
+      font-weight: 800;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(219, 39, 119, 0.23);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .main-btn:hover { filter: brightness(0.98); }
+    .main-btn:active { transform: scale(0.98); }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 18px;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ec4899, #a855f7);
+      border-radius: 999px;
+      transition: width .45s ease;
+    }
+
+    .percent {
+      color: var(--pink);
+      font-weight: 900;
+      min-width: 42px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .question-card { padding: 24px; }
+
+    .question-title {
+      direction: ltr;
+      text-align: center;
+      color: #334155;
+      font-size: 22px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .base-verb {
+      text-align: center;
+      color: #7e22ce;
+      background: #faf5ff;
+      border: 1px solid #eadcff;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .options {
+      direction: ltr;
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 15px;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #fdf2f8;
+      border-color: #fbcfe8;
+      color: #be185d;
+    }
+
+    .option-btn.correct-reveal {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+      opacity: 1 !important;
+    }
+
+    .option-btn.faded { opacity: .45; }
+    .option-btn:disabled { cursor: default; }
+
+    .answer-area { display: grid; gap: 12px; }
+
+    input[type="text"] {
+      width: 100%;
+      direction: ltr;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 15px;
+      font-size: 18px;
+      color: #334155;
+      outline: none;
+      transition: border-color .15s ease;
+    }
+
+    input[type="text"]:focus { border-color: #f472b6; }
+
+    .check-btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #fff;
+      background: #1e293b;
+      font-weight: 800;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .check-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    .feedback {
+      margin-top: 18px;
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      animation: fadeInUp .35s ease-out both;
+    }
+
+    .feedback-icon { font-size: 32px; line-height: 1; margin-top: 2px; }
+    .feedback h3 { margin-bottom: 5px; font-size: 19px; }
+    .feedback p { margin: 0; white-space: pre-line; line-height: 1.8; }
+
+    .feedback.correct { background: var(--green-bg); border: 1px solid #bbf7d0; color: #166534; }
+    .feedback.hint { background: var(--yellow-bg); border: 1px solid #fde68a; color: #854d0e; }
+    .feedback.wrong { background: var(--rose-bg); border: 1px solid #fecdd3; color: #9f1239; }
+
+    .wrong-inner {
+      background: white;
+      border: 1px solid #ffe4e6;
+      border-radius: 16px;
+      padding: 12px;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.85;
+      margin-top: 8px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid #e2e8f0;
+      animation: slideUp .25s ease-out both;
+    }
+
+    .bottom-bar .container { max-width: 470px; }
+
+    .summary-header {
+      text-align: center;
+      margin: 28px 0 20px;
+    }
+
+    .summary-header h1 { color: #581c87; margin-bottom: 8px; }
+    .summary-header p { color: #7e22ce; line-height: 1.8; }
+
+    .rules { display: grid; gap: 12px; }
+
+    .rule-card {
+      background: white;
+      border: 1px solid #eadcff;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 8px 18px rgba(88, 28, 135, .05);
+    }
+
+    .rule-trigger {
+      direction: ltr;
+      text-align: left;
+      display: block;
+      color: var(--pink);
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 6px;
+    }
+
+    .rule-text { color: #475569; line-height: 1.8; }
+
+    .restart-btn { margin-top: 22px; background: #7e22ce; box-shadow: 0 14px 28px rgba(126, 34, 206, .22); }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @media (max-width: 380px) {
+      .screen { padding-left: 12px; padding-right: 12px; }
+      h1 { font-size: 22px; }
+      .question-title { font-size: 20px; }
+      .counter { font-size: 14px; }
+      .percent { font-size: 14px; min-width: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+
+  <script>
+    const quizData = [
+      {
+        id: 1, type: 'mcq',
+        question: 'Sarah … English since last year.',
+        options: ['studied', 'had studied', 'is studying', 'has studied'],
+        correct: 'has studied',
+        correctMsg: 'ممتازة! انتبهتِ إلى كلمة since. غالبًا إذا رأينا since نحتاج إلى Present Perfect:\nhas / have + V3.',
+        hintMsg: 'انظري إلى الكلمة المفتاحية في الجملة: since last year. هل يدل ذلك على شيء بدأ في الماضي وما زال مستمرًا؟',
+        wrongMsg: 'الإجابة الصحيحة هي: has studied.\nالقاعدة: مع since نستخدم غالبًا Present Perfect لأن الفعل بدأ في الماضي وما زال له علاقة بالحاضر.\nSarah has studied English since last year.\nلا بأس، في المرة القادمة ابحثي أولًا عن كلمة since.'
+      },
+      {
+        id: 2, type: 'mcq',
+        question: 'The boys … when their mother came.',
+        options: ['are playing', 'were playing', 'play', 'have played'],
+        correct: 'were playing',
+        correctMsg: 'رائعة! عندما يأتي فعل قصير في الماضي بعد when مثل came، يكون الفعل الآخر غالبًا مستمرًا في الماضي: were playing.',
+        hintMsg: 'انتبهي إلى: when their mother came. الفعل came ماضٍ بسيط، فماذا كان الأولاد يفعلون في تلك اللحظة؟',
+        wrongMsg: 'الإجابة الصحيحة: were playing.\nالقاعدة: إذا كان هناك فعل حدث فجأة في الماضي، والفعل الآخر كان مستمرًا، نستخدم Past Continuous:\nwas / were + V-ing.\nThe boys were playing when their mother came.'
+      },
+      {
+        id: 3, type: 'mcq',
+        question: 'Muslims … five times every day.',
+        options: ['pray', 'are praying', 'have prayed', 'were prayed'],
+        correct: 'pray',
+        correctMsg: 'أحسنتِ! كلمة every day تدل على عادة متكررة، لذلك نستخدم Present Simple.',
+        hintMsg: 'ابحثي عن الكلمة التي تدل على التكرار. هل ترين every day؟',
+        wrongMsg: 'الإجابة الصحيحة: pray.\nالقاعدة: مع العادات والتكرار مثل every day / always / usually نستخدم Present Simple.\nMuslims pray five times every day.'
+      },
+      {
+        id: 4, type: 'mcq',
+        question: 'Be quiet! I … my homework.',
+        options: ['do', 'was doing', 'am doing', 'have done'],
+        correct: 'am doing',
+        correctMsg: 'ممتازة! الجملة تدل على شيء يحدث الآن، لذلك نستخدم am / is / are + V-ing.',
+        hintMsg: 'عبارة Be quiet! تعني أن الشخص يفعل شيئًا الآن. ما الزمن الذي نستخدمه لما يحدث الآن؟',
+        wrongMsg: 'الإجابة الصحيحة: am doing.\nالقاعدة: إذا كان الفعل يحدث الآن نستخدم Present Continuous:\nam / is / are + V-ing.\nBe quiet! I am doing my homework.'
+      },
+      {
+        id: 5, type: 'mcq',
+        question: 'It’s cloudy. It … .',
+        options: ['rains', 'is going to rain', 'has rained', 'will rain'],
+        correct: 'is going to rain',
+        correctMsg: 'رائعة! وجود دليل واضح الآن: It’s cloudy يجعلنا نستخدم be going to.',
+        hintMsg: 'انتبهي: الغيوم موجودة الآن، إذن هناك دليل على شيء سيحدث قريبًا.',
+        wrongMsg: 'الإجابة الصحيحة: is going to rain.\nالقاعدة: إذا رأينا دليلًا واضحًا الآن على المستقبل، نستخدم:\nam / is / are going to + verb.\nIt’s cloudy. It is going to rain.'
+      },
+      {
+        id: 6, type: 'mcq',
+        question: 'My brother … his friend yesterday.',
+        options: ['visits', 'visited', 'has visited', 'is visiting'],
+        correct: 'visited',
+        correctMsg: 'أحسنتِ! كلمة yesterday تدل على الماضي البسيط، لذلك نختار visited.',
+        hintMsg: 'انظري إلى آخر الجملة: yesterday. هذه كلمة مفتاحية مهمة جدًا.',
+        wrongMsg: 'الإجابة الصحيحة: visited.\nالقاعدة: مع yesterday / last week / last Friday / ago نستخدم غالبًا Past Simple.\nMy brother visited his friend yesterday.'
+      },
+      {
+        id: 7, type: 'mcq',
+        question: 'Have you ever … to Canada?',
+        options: ['go', 'went', 'been', 'going'],
+        correct: 'been',
+        correctMsg: 'ممتازة! بعد Have you ever نحتاج إلى التصريف الثالث، ومع الأماكن نستخدم غالبًا been.',
+        hintMsg: 'بعد have / has لا نستخدم الماضي العادي، بل نبحث عن التصريف الثالث.',
+        wrongMsg: 'الإجابة الصحيحة: been.\nالقاعدة: Have / Has + subject + ever + V3?\nHave you ever been to Canada?'
+      },
+      {
+        id: 8, type: 'mcq',
+        question: 'She has already … her homework.',
+        options: ['do', 'did', 'done', 'doing'],
+        correct: 'done',
+        correctMsg: 'رائعة! بعد has already نحتاج التصريف الثالث للفعل، وV3 من do هو done.',
+        hintMsg: 'انتبهي إلى has. بعدها نحتاج إلى V3، لا إلى الفعل العادي.',
+        wrongMsg: 'الإجابة الصحيحة: done.\nالقاعدة: has / have + already + V3.\nShe has already done her homework.'
+      },
+      {
+        id: 9, type: 'mcq',
+        question: 'Lucy had gone to Canada before she … the ticket.',
+        options: ['booked', 'has booked', 'books', 'booking'],
+        correct: 'booked',
+        correctMsg: 'أحسنتِ! في الجملة حدثان في الماضي. بعد before she نستخدم غالبًا الماضي البسيط للحدث الآخر.',
+        hintMsg: 'لاحظي أن بداية الجملة فيها had gone، أي أن الكلام كله في الماضي.',
+        wrongMsg: 'الإجابة الصحيحة: booked.\nعندما يكون عندنا حدث أقدم في الماضي نستخدم له Past Perfect: had + V3.\nوالحدث الآخر نضعه غالبًا في Past Simple.\nLucy had gone to Canada before she booked the ticket.'
+      },
+      {
+        id: 10, type: 'mcq',
+        question: 'Listen! The teacher … now.',
+        options: ['explains', 'explained', 'is explaining', 'has explained'],
+        correct: 'is explaining',
+        correctMsg: 'ممتازة! كلمتا Listen! و now تدلان على أن الفعل يحدث الآن.',
+        hintMsg: 'اسألي نفسك: هل الفعل عادة؟ أم يحدث الآن أمامنا؟',
+        wrongMsg: 'الإجابة الصحيحة: is explaining.\nالقاعدة: لما يحدث الآن نستخدم:\nam / is / are + V-ing.\nListen! The teacher is explaining now.'
+      },
+      {
+        id: 11, type: 'mcq',
+        question: 'She always … early.',
+        options: ['wakes up', 'is waking up', 'woke up', 'has woken up'],
+        correct: 'wakes up',
+        correctMsg: 'رائعة! كلمة always تدل على عادة، لذلك نستخدم Present Simple.',
+        hintMsg: 'ابحثي عن كلمة التكرار: always. هل نستخدم معها عادةً الزمن المستمر أم البسيط؟',
+        wrongMsg: 'الإجابة الصحيحة: wakes up.\nالقاعدة: مع always / usually / often / every day نستخدم Present Simple.\nومع she نضيف s للفعل: wakes.'
+      },
+      {
+        id: 12, type: 'mcq',
+        question: 'They moved to Damascus two years … .',
+        options: ['since', 'ago', 'for', 'yet'],
+        correct: 'ago',
+        correctMsg: 'ممتازة! عبارة two years ago تعني “منذ سنتين”، وتستخدم مع الماضي البسيط.',
+        hintMsg: 'الجملة فيها فعل ماضٍ: moved. ما الكلمة التي تكمل معنى “منذ سنتين”؟',
+        wrongMsg: 'الإجابة الصحيحة: ago.\nنقول: two years ago.\nونستخدم معها غالبًا Past Simple.\nThey moved to Damascus two years ago.'
+      },
+      {
+        id: 13, type: 'mcq',
+        question: 'I have studied English … three hours.',
+        options: ['since', 'for', 'ago', 'last'],
+        correct: 'for',
+        correctMsg: 'أحسنتِ! نستخدم for مع المدة: three hours, two days, five years.',
+        hintMsg: 'هل three hours مدة زمنية أم نقطة بداية؟ إذا كانت مدة، ماذا نستخدم؟',
+        wrongMsg: 'الإجابة الصحيحة: for.\nالقاعدة: for + مدة زمنية / since + نقطة بداية.\nI have studied English for three hours.'
+      },
+      {
+        id: 14, type: 'mcq',
+        question: 'She has lived here … 2020.',
+        options: ['for', 'since', 'ago', 'yesterday'],
+        correct: 'since',
+        correctMsg: 'رائعة! 2020 نقطة بداية، لذلك نستخدم since.',
+        hintMsg: 'اسألي نفسك: هل 2020 مدة؟ أم بداية محددة؟',
+        wrongMsg: 'الإجابة الصحيحة: since.\nالقاعدة: since + نقطة بداية / for + مدة.\nShe has lived here since 2020.'
+      },
+      {
+        id: 15, type: 'mcq',
+        question: 'I promise I … help you.',
+        options: ['am going to', 'will', 'helped', 'have helped'],
+        correct: 'will',
+        correctMsg: 'ممتازة! مع الوعد غالبًا نستخدم will.',
+        hintMsg: 'كلمة promise مهمة جدًا. ماذا نستخدم عندما نَعِد شخصًا بشيء؟',
+        wrongMsg: 'الإجابة الصحيحة: will.\nالقاعدة: مع الوعود والقرارات السريعة غالبًا نستخدم:\nwill + verb.\nI promise I will help you.'
+      },
+      {
+        id: 16, type: 'tf',
+        question: 'We are going to travel last Friday.',
+        options: ['True', 'False'],
+        correct: 'False',
+        correctMsg: 'أحسنتِ! لاحظتِ التناقض. last Friday يدل على الماضي، أما are going to فهو للمستقبل.',
+        hintMsg: 'انتبهي إلى آخر الجملة: last Friday. هل تناسب المستقبل أم الماضي؟',
+        wrongMsg: 'الإجابة الصحيحة: False.\nالصواب مثلًا: We travelled last Friday.\nالقاعدة: مع last Friday نستخدم Past Simple.'
+      },
+      {
+        id: 17, type: 'tf',
+        question: 'She is cooking lunch right now.',
+        options: ['True', 'False'],
+        correct: 'True',
+        correctMsg: 'ممتازة! right now تدل على أن الفعل يحدث الآن، لذلك is cooking صحيح.',
+        hintMsg: 'ابحثي عن الكلمة المفتاحية: right now.',
+        wrongMsg: 'الإجابة الصحيحة: True.\nالقاعدة: right now / now / Listen! / Look! تدل غالبًا على Present Continuous: am / is / are + V-ing.'
+      },
+      {
+        id: 18, type: 'tf',
+        question: 'The sun rises in the east.',
+        options: ['True', 'False'],
+        correct: 'True',
+        correctMsg: 'رائعة! الحقائق العامة نستخدم معها Present Simple.',
+        hintMsg: 'هل هذه الجملة حقيقة عامة أم حدث يحدث الآن فقط؟',
+        wrongMsg: 'الإجابة الصحيحة: True.\nالقاعدة: مع الحقائق العامة نستخدم Present Simple.\nThe sun rises in the east.'
+      },
+      {
+        id: 19, type: 'tf',
+        question: 'I haven’t finished my work yet.',
+        options: ['True', 'False'],
+        correct: 'True',
+        correctMsg: 'أحسنتِ! كلمة yet تأتي غالبًا مع النفي أو السؤال في Present Perfect.',
+        hintMsg: 'انتبهي إلى: haven’t و yet. هل هذه صيغة مألوفة في Present Perfect؟',
+        wrongMsg: 'الإجابة الصحيحة: True.\nالقاعدة: haven’t / hasn’t + V3 + yet.\nI haven’t finished my work yet.'
+      },
+      {
+        id: 20, type: 'tf',
+        question: 'Be quiet! The baby sleeps now.',
+        options: ['True', 'False'],
+        correct: 'False',
+        correctMsg: 'ممتازة! مع Be quiet! و now نحتاج إلى الزمن المستمر: is sleeping.',
+        hintMsg: 'هل الطفل ينام عادة؟ أم ينام الآن في هذه اللحظة؟',
+        wrongMsg: 'الإجابة الصحيحة: False.\nالصواب: Be quiet! The baby is sleeping now.\nالقاعدة: لما يحدث الآن نستخدم Present Continuous.'
+      },
+      {
+        id: 21, type: 'sa',
+        question: 'She … to school yesterday.',
+        baseVerb: 'go',
+        correct: 'went',
+        correctMsg: 'رائعة! yesterday تدل على Past Simple، وماضي go هو went.',
+        hintMsg: 'انظري إلى الكلمة المفتاحية: yesterday. نحتاج إلى الماضي.',
+        wrongMsg: 'الإجابة الصحيحة: went.\ngo في الماضي تصبح went.\nShe went to school yesterday.'
+      },
+      {
+        id: 22, type: 'sa',
+        question: 'He has … the book.',
+        baseVerb: 'read',
+        correct: 'read',
+        correctMsg: 'أحسنتِ! بعد has نحتاج إلى V3. والفعل read تصريفه الثالث يكتب read.',
+        hintMsg: 'بعد has نحتاج الفعل بالتصريف الثالث.',
+        wrongMsg: 'الإجابة الصحيحة: read.\nالقاعدة: has / have + V3.\nHe has read the book.'
+      },
+      {
+        id: 23, type: 'sa',
+        question: 'They … football now.',
+        baseVerb: 'play',
+        correct: 'are playing',
+        correctMsg: 'ممتازة! now تدل على Present Continuous، ومع they نستخدم are.',
+        hintMsg: 'انتبهي إلى now، ثم اسألي: ما الفعل المساعد المناسب مع they؟',
+        wrongMsg: 'الإجابة الصحيحة: are playing.\nالقاعدة: am / is / are + V-ing.\nThey are playing football now.'
+      },
+      {
+        id: 24, type: 'sa',
+        question: 'I … TV when my father arrived.',
+        baseVerb: 'watch',
+        correct: 'was watching',
+        correctMsg: 'رائعة! الفعل arrived حدث مفاجئ في الماضي، أما مشاهدة التلفاز فكانت مستمرة، لذلك نستخدم was watching.',
+        hintMsg: 'انظري إلى: when my father arrived. ماذا كنتِ تفعلين في تلك اللحظة؟',
+        wrongMsg: 'الإجابة الصحيحة: was watching.\nالقاعدة: was / were + V-ing للفعل الذي كان مستمرًا في الماضي.\nI was watching TV when my father arrived.'
+      },
+      {
+        id: 25, type: 'sa',
+        question: 'Look at the sky! It … rain.',
+        baseVerb: '',
+        correct: 'is going to',
+        correctMsg: 'ممتازة! Look at the sky! تعني أن هناك دليلًا واضحًا الآن، لذلك نستخدم is going to.',
+        hintMsg: 'السؤال لا يتكلم عن وعد، بل عن دليل واضح: السماء. ما صيغة المستقبل مع الدليل؟',
+        wrongMsg: 'الإجابة الصحيحة: is going to.\nالقاعدة: إذا كان عندنا دليل واضح الآن على شيء سيحدث، نستخدم:\nam / is / are going to + verb.\nLook at the sky! It is going to rain.'
+      }
+    ];
+
+    const rulesSummary = [
+      { id: 1, trigger: 'every day / always / usually / often', rule: 'نستخدم غالبًا: Present Simple.' },
+      { id: 2, trigger: 'now / right now / Listen! / Look!', rule: 'نستخدم غالبًا: Present Continuous.' },
+      { id: 3, trigger: 'yesterday / last / ago', rule: 'نستخدم غالبًا: Past Simple.' },
+      { id: 4, trigger: 'when + Past Simple', rule: 'الفعل الذي كان مستمرًا في الخلفية يكون غالبًا Past Continuous.' },
+      { id: 5, trigger: 'since / for / already / yet / ever', rule: 'تدل غالبًا على Present Perfect.' },
+      { id: 6, trigger: 'since', rule: 'نقطة بداية: since 2020 / since last year.' },
+      { id: 7, trigger: 'for', rule: 'مدة زمنية: for three hours / for two years.' },
+      { id: 8, trigger: 'It’s cloudy / Look at the sky', rule: 'دليل واضح على المستقبل، فنستخدم be going to.' },
+      { id: 9, trigger: 'I promise', rule: 'غالبًا نستخدم will.' },
+      { id: 10, trigger: 'نصيحة ذهبية', rule: 'لا تحفظي الجملة كلها أولًا. ابحثي عن الكلمة المفتاحية، ثم اختاري الزمن.' }
+    ];
+
+    const app = document.getElementById('app');
+
+    let appState = 'welcome';
+    let currentQIndex = 0;
+    let attempts = 0;
+    let feedbackState = null;
+    let inputValue = '';
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeAnswer(value) {
+      return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function resetQuestionState() {
+      attempts = 0;
+      feedbackState = null;
+      inputValue = '';
+    }
+
+    function startQuiz() {
+      appState = 'quiz';
+      currentQIndex = 0;
+      resetQuestionState();
+      render();
+    }
+
+    function checkAnswer(answer) {
+      if (feedbackState === 'correct' || feedbackState === 'wrong') return;
+
+      const q = quizData[currentQIndex];
+      const isCorrect = normalizeAnswer(answer) === normalizeAnswer(q.correct);
+
+      if (isCorrect) {
+        feedbackState = 'correct';
+      } else {
+        attempts += 1;
+        feedbackState = attempts === 1 ? 'hint' : 'wrong';
+      }
+
+      render();
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < quizData.length - 1) {
+        currentQIndex += 1;
+        resetQuestionState();
+      } else {
+        appState = 'summary';
+      }
+      render();
+    }
+
+    function renderWelcome() {
+      app.innerHTML = `
+        <section class="screen welcome-screen">
+          <div class="container">
+            <div class="card welcome-card">
+              <div class="icon-circle">💗</div>
+              <h1>السبر الأول: الأزمنة والكلمات المفتاحية</h1>
+              <p class="lead">أنتِ الآن في تدريب تفاعلي لطيف في اللغة الإنكليزية.</p>
+              <p class="text">الهدف ليس أن تجيبي بسرعة فقط، بل أن تتعلمي كيف تفكرين داخل السؤال لاكتشاف الزمن من الكلمة المفتاحية.</p>
+              <div class="note-box">
+                <div>✨ لا تتوّتري، هذا التدريب مخصص لمساعدتكِ خطوة بخطوة.</div>
+                <div>✨ إذا أخطأتِ في المحاولة الأولى سنعطيكِ تلميحاً لتفكري مجدداً.</div>
+              </div>
+              <button class="main-btn" id="startBtn">
+                <span>ابدئي السبر بثقة</span>
+                <span>←</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+      document.getElementById('startBtn').addEventListener('click', startQuiz);
+    }
+
+    function renderSummary() {
+      const rulesHtml = rulesSummary.map(rule => `
+        <div class="rule-card">
+          <span class="rule-trigger">${escapeHtml(rule.trigger)}</span>
+          <div class="rule-text">${escapeHtml(rule.rule)}</div>
+        </div>
+      `).join('');
+
+      app.innerHTML = `
+        <section class="screen summary-screen">
+          <div class="container">
+            <div class="summary-header">
+              <div class="icon-circle" style="background:white; box-shadow:0 8px 20px rgba(88,28,135,.08)">⭐</div>
+              <h1>مبارك إتمام السبر!</h1>
+              <p>أنتِ بطلة لأنكِ حاولتِ وتعلّمتِ. إليكِ ملخصاً سريعاً للقواعد لتتذكريه دائماً:</p>
+            </div>
+            <div class="rules">${rulesHtml}</div>
+            <button class="main-btn restart-btn" id="restartBtn">
+              <span>↻</span>
+              <span>إعادة التدريب</span>
+            </button>
+          </div>
+        </section>
+      `;
+      document.getElementById('restartBtn').addEventListener('click', startQuiz);
+    }
+
+    function renderFeedback(q) {
+      if (!feedbackState) return '';
+
+      if (feedbackState === 'correct') {
+        return `
+          <div class="feedback correct">
+            <div class="feedback-icon">⭐</div>
+            <div>
+              <h3>إجابة صحيحة!</h3>
+              <p>${escapeHtml(q.correctMsg)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (feedbackState === 'hint') {
+        return `
+          <div class="feedback hint">
+            <div class="feedback-icon">💡</div>
+            <div>
+              <h3>حاولي مرة أخرى</h3>
+              <p>${escapeHtml(q.hintMsg)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="feedback wrong">
+          <div class="feedback-icon">💗</div>
+          <div>
+            <h3>لا بأس، تعلّمنا شيئاً جديداً!</h3>
+            <div class="wrong-inner">${escapeHtml(q.wrongMsg)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = quizData[currentQIndex];
+      const progress = Math.round(((currentQIndex + 1) / quizData.length) * 100);
+      const showNext = feedbackState === 'correct' || feedbackState === 'wrong';
+
+      let answerHtml = '';
+
+      if (q.type === 'mcq' || q.type === 'tf') {
+        const disabled = showNext ? 'disabled' : '';
+        const optionsHtml = q.options.map((option, index) => {
+          const isCorrectOption = normalizeAnswer(option) === normalizeAnswer(q.correct);
+          const revealCorrect = showNext && isCorrectOption;
+          const faded = feedbackState && !isCorrectOption;
+          return `
+            <button class="option-btn ${revealCorrect ? 'correct-reveal' : ''} ${faded ? 'faded' : ''}" ${disabled} data-option-index="${index}">
+              ${escapeHtml(option)}
+            </button>
+          `;
+        }).join('');
+        answerHtml = `<div class="options">${optionsHtml}</div>`;
+      } else {
+        const disabled = showNext ? 'disabled' : '';
+        answerHtml = `
+          <div class="answer-area">
+            <input id="answerInput" type="text" value="${escapeHtml(inputValue)}" placeholder="Type your answer here..." ${disabled} />
+            <button class="check-btn" id="checkBtn" ${inputValue.trim() ? '' : 'disabled'} ${disabled}>تحقق من الإجابة</button>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <section class="screen">
+          <div class="container">
+            <div class="quiz-header">
+              <span class="counter">سؤال ${currentQIndex + 1} من ${quizData.length}</span>
+              <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+              <span class="percent">${progress}%</span>
+            </div>
+
+            <div class="card question-card">
+              <h2 class="question-title">${escapeHtml(q.question)}</h2>
+              ${q.type === 'sa' && q.baseVerb ? `<div class="base-verb">الفعل الأساسي للتصريف: <strong dir="ltr">${escapeHtml(q.baseVerb)}</strong></div>` : ''}
+              ${answerHtml}
+            </div>
+
+            ${renderFeedback(q)}
+          </div>
+
+          <div class="bottom-bar ${showNext ? '' : 'hidden'}">
+            <div class="container">
+              <button class="main-btn" id="nextBtn">
+                <span>${currentQIndex === quizData.length - 1 ? 'إنهاء السبر' : 'السؤال التالي'}</span>
+                <span>←</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.querySelectorAll('[data-option-index]').forEach(button => {
+        button.addEventListener('click', () => {
+          const option = q.options[Number(button.dataset.optionIndex)];
+          checkAnswer(option);
+        });
+      });
+
+      const input = document.getElementById('answerInput');
+      const checkBtn = document.getElementById('checkBtn');
+
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+        input.addEventListener('input', (event) => {
+          inputValue = event.target.value;
+          if (checkBtn) checkBtn.disabled = !inputValue.trim() || showNext;
+        });
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' && inputValue.trim() && !showNext) {
+            checkAnswer(inputValue);
+          }
+        });
+      }
+
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => checkAnswer(inputValue));
+      }
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', nextQuestion);
+    }
+
+    function render() {
+      if (appState === 'welcome') return renderWelcome();
+      if (appState === 'summary') return renderSummary();
+      return renderQuiz();
+    }
+
+    render();
+  </script>
+</body>
+</html>
